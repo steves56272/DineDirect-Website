@@ -128,25 +128,46 @@
 
     /* HERO */
     .hero {
-      background: var(--dust);
-      padding: 72px 48px 0;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(23, 106, 229, 0.11) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 85% 60%, rgba(246, 119, 72, 0.07) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 10% 80%, rgba(23, 106, 229, 0.06) 0%, transparent 65%),
+        var(--dust);
+      padding: 88px 48px 0;
       text-align: center;
       overflow: hidden;
+      position: relative;
     }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: white;
-      border: 1px solid rgba(47, 47, 48, 0.10);
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(23, 106, 229, 0.18);
       border-radius: 50px;
-      padding: 5px 14px 5px 10px;
-      font-size: 13px;
+      padding: 5px 16px 5px 6px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--dark);
-      margin-bottom: 28px;
-      box-shadow: 0 1px 4px rgba(47, 47, 48, 0.06);
+      margin-bottom: 32px;
+      box-shadow:
+        0 1px 3px rgba(23, 106, 229, 0.10),
+        0 4px 16px rgba(23, 106, 229, 0.08),
+        inset 0 0 0 0.5px rgba(255,255,255,0.6);
     }
 
     .badge-dot {
@@ -158,30 +179,31 @@
     }
 
     .badge-new {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      background: var(--blue);
+      background: linear-gradient(135deg, #176ae5, #0f57db);
       color: white;
-      padding: 2px 7px;
+      padding: 3px 9px;
       border-radius: 50px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+      box-shadow: 0 1px 4px rgba(23,106,229,0.35);
     }
 
     .hero-h1 {
       font-family: 'DM Serif Display', Georgia, serif;
-      font-size: clamp(48px, 6.5vw, 76px);
-      line-height: 1.06;
-      letter-spacing: -0.04em;
+      font-size: clamp(50px, 6.8vw, 80px);
+      line-height: 1.04;
+      letter-spacing: -0.045em;
       color: var(--dark);
-      max-width: 720px;
-      margin: 0 auto 22px;
+      max-width: 740px;
+      margin: 0 auto 24px;
     }
 
     .hero-h1 .die {
       text-decoration: line-through;
       text-decoration-thickness: 3px;
       text-decoration-color: var(--orange);
-      color: rgba(47, 47, 48, 0.38);
+      color: rgba(47, 47, 48, 0.32);
     }
 
     .hero-h1 .thrives {
@@ -191,10 +213,10 @@
 
     .hero-sub {
       font-size: 17px;
-      color: var(--grey);
-      max-width: 460px;
-      margin: 0 auto 36px;
-      line-height: 1.75;
+      color: hsl(220, 8%, 48%);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.78;
       font-weight: 400;
     }
 
@@ -202,53 +224,173 @@
       display: flex;
       gap: 10px;
       justify-content: center;
-      margin-bottom: 56px;
+      margin-bottom: 28px;
+    }
+
+    .hero-social-proof {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 64px;
+    }
+
+    .hero-avatars {
+      display: flex;
+    }
+
+    .hero-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--dust);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: -8px;
+      flex-shrink: 0;
+    }
+
+    .hero-avatar:first-child { margin-left: 0; }
+
+    .hero-social-text {
+      font-size: 13px;
+      color: hsl(220, 8%, 55%);
+    }
+
+    .hero-social-text strong {
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .hero-stars {
+      color: #f5a623;
+      font-size: 12px;
+      letter-spacing: 1px;
     }
 
     .btn-primary-lg {
-      background: var(--blue);
+      background: linear-gradient(135deg, #176ae5 0%, #0f57db 100%);
       color: white;
       border: none;
-      padding: 11px 24px;
+      padding: 12px 26px;
       border-radius: 50px;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.15s, transform 0.1s;
+      transition: box-shadow 0.2s, transform 0.1s;
       display: inline-flex;
       align-items: center;
       font-family: inherit;
+      box-shadow:
+        0 1px 2px rgba(23, 106, 229, 0.25),
+        0 4px 14px rgba(23, 106, 229, 0.40),
+        inset 0 1px 0 rgba(255,255,255,0.18);
     }
 
-    .btn-primary-lg:hover { background: var(--blue-dark); }
-    .btn-primary-lg:active { background: var(--blue-darker); transform: scale(0.98); }
+    .btn-primary-lg:hover {
+      box-shadow:
+        0 2px 4px rgba(23, 106, 229, 0.28),
+        0 8px 24px rgba(23, 106, 229, 0.50),
+        inset 0 1px 0 rgba(255,255,255,0.18);
+      transform: translateY(-1px);
+    }
+    .btn-primary-lg:active { transform: scale(0.98) translateY(0); }
     .btn-primary-lg:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
     .btn-secondary {
-      background: white;
+      background: rgba(255,255,255,0.72);
       color: var(--dark);
-      border: 1px solid rgba(47, 47, 48, 0.16);
-      padding: 10px 24px;
+      border: 1px solid rgba(47, 47, 48, 0.14);
+      padding: 11px 24px;
       border-radius: 50px;
       font-size: 15px;
       font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s, box-shadow 0.15s;
       display: inline-flex;
       align-items: center;
       font-family: inherit;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 3px rgba(47,47,48,0.06), inset 0 1px 0 rgba(255,255,255,0.7);
     }
 
-    .btn-secondary:hover { border-color: rgba(47,47,48,0.3); background: rgba(255,255,255,0.85); }
+    .btn-secondary:hover {
+      border-color: rgba(47,47,48,0.22);
+      background: rgba(255,255,255,0.9);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(47,47,48,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
     .btn-secondary:active { transform: scale(0.98); }
     .btn-secondary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
     /* PRODUCT MOCKUP */
     .mockup-wrap {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
       position: relative;
+    }
+
+    .mockup-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 140px;
+      background: linear-gradient(to top, var(--dust) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .mockup-browser-bar {
+      background: hsl(220, 14%, 96%);
+      border-bottom: 1px solid rgba(47, 47, 48, 0.09);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 14px 14px 0 0;
+      flex-shrink: 0;
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mockup-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .mockup-address-bar {
+      flex: 1;
+      background: white;
+      border: 1px solid rgba(47, 47, 48, 0.10);
+      border-radius: 6px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 6px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .mockup-lock {
+      font-size: 10px;
+      color: hsl(220, 8%, 65%);
+    }
+
+    .mockup-url {
+      font-size: 11.5px;
+      color: hsl(220, 8%, 42%);
+      letter-spacing: 0;
     }
 
     .mockup-chrome {
@@ -256,12 +398,20 @@
       border-radius: 14px 14px 0 0;
       overflow: hidden;
       box-shadow:
-        0 0 0 1px rgba(47, 47, 48, 0.07),
-        0 -2px 0 0 rgba(47, 47, 48, 0.04),
-        0 8px 32px rgba(47, 47, 48, 0.10),
-        0 32px 80px rgba(47, 47, 48, 0.10);
+        0 0 0 1px rgba(47, 47, 48, 0.08),
+        0 4px 6px rgba(47, 47, 48, 0.04),
+        0 12px 40px rgba(47, 47, 48, 0.10),
+        0 40px 100px rgba(47, 47, 48, 0.12),
+        0 80px 160px rgba(23, 106, 229, 0.06);
       display: flex;
-      height: 480px;
+      flex-direction: column;
+      height: 500px;
+    }
+
+    .mockup-inner {
+      display: flex;
+      flex: 1;
+      min-height: 0;
     }
 
     .mc-sidebar {
@@ -1056,13 +1206,39 @@
       A knowledge base that stays current, answers questions in seconds, and actually gets used.
     </p>
     <div class="hero-ctas">
-      <button class="btn-primary-lg">Get started free</button>
+      <button class="btn-primary-lg">Get started free →</button>
       <button class="btn-secondary">Request a demo</button>
+    </div>
+
+    <!-- Social proof -->
+    <div class="hero-social-proof">
+      <div class="hero-avatars">
+        <div class="hero-avatar" style="background:#dce9fb; color:#176ae5;">JM</div>
+        <div class="hero-avatar" style="background:#f9efe4; color:#f67748;">SR</div>
+        <div class="hero-avatar" style="background:#f7e3ea; color:#c4637a;">AK</div>
+        <div class="hero-avatar" style="background:#e8f5e9; color:#388e3c;">LT</div>
+        <div class="hero-avatar" style="background:#f3e5f5; color:#7b1fa2;">MW</div>
+      </div>
+      <div class="hero-stars">★★★★★</div>
+      <div class="hero-social-text"><strong>10,000+</strong> teams trust Slite</div>
     </div>
 
     <!-- Product Mockup -->
     <div class="mockup-wrap">
       <div class="mockup-chrome">
+        <div class="mockup-browser-bar">
+          <div class="mockup-dots">
+            <div class="mockup-dot" style="background:#ff5f57;"></div>
+            <div class="mockup-dot" style="background:#ffbd2e;"></div>
+            <div class="mockup-dot" style="background:#28c840;"></div>
+          </div>
+          <div class="mockup-address-bar">
+            <span class="mockup-lock">🔒</span>
+            <span class="mockup-url">app.slite.com/handbook</span>
+          </div>
+          <div style="width:60px;"></div>
+        </div>
+        <div class="mockup-inner">
         <!-- Sidebar -->
         <div class="mc-sidebar">
           <div class="mc-workspace">
@@ -1131,6 +1307,7 @@
             </div>
           </div>
         </div>
+        </div><!-- /mockup-inner -->
       </div>
     </div>
   </section>
